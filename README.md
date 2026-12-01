@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3](https://img.shields.io/badge/python-3.x-blue.svg)](https://www.python.org/)
-[![Offline-first](https://img.shields.io/badge/offline-first-yes-brightgreen.svg)](#why-sovereign)
+[![Offline-first](https://img.shields.io/badge/offline--first-yes-brightgreen.svg)](#why-sovereign)
 [![Sovereign AI](https://img.shields.io/badge/sovereign-AI-orange.svg)](#why-sovereign)
 [![Air-gapped](https://img.shields.io/badge/air--gapped-no_egress-red.svg)](#why-sovereign)
 [![Made in Bangladesh](https://img.shields.io/badge/made_in-Bangladesh-006a4e.svg)](https://en.wikipedia.org/wiki/Bangladesh)
