@@ -6,7 +6,7 @@
 [![Sovereign AI](https://img.shields.io/badge/sovereign-AI-orange.svg)](#why-sovereign)
 [![Air-gapped](https://img.shields.io/badge/air--gapped-no_egress-red.svg)](#why-sovereign)
 [![Made in Bangladesh](https://img.shields.io/badge/made_in-Bangladesh-006a4e.svg)](https://en.wikipedia.org/wiki/Bangladesh)
-[![Tests](https://img.shields.io/badge/tests-7_passing-brightgreen.svg)](#test)
+[![tests](https://github.com/rahmankhanjohn/sovereign-poultry/actions/workflows/tests.yml/badge.svg)](https://github.com/rahmankhanjohn/sovereign-poultry/actions/workflows/tests.yml)
 
 Offline-first poultry disease surveillance for Bangladesh. Data stays local. No internet egress for core triage.
 
