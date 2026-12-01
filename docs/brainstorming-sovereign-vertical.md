@@ -13,7 +13,7 @@ The Bangladesh AI Business Summit 2026 showed the market is full of prompt-copy 
 - domain models trained on local field data
 - community governance and trust
 
-This is exactly what Mozilla Human-Scale AI funds and what YC Winter 2027 asks for (air-gapped AI, owned vertical models, government verification).
+This is exactly what YC Winter 2027 asks for (air-gapped AI, owned vertical models, government verification) and what sovereign-AI funders look for.
 
 ## Who is the first customer?
 
@@ -34,7 +34,7 @@ Avian influenza early warning for live bird markets and hatcheries using offline
 
 ## Why now?
 
-- Mozilla Human-Scale AI deadline Nov 20, 2026 (passed — next cycle / other grants)
+- Sovereign-AI grant cycles and vertical-AI RFPs are actively funding air-gapped, local-first systems
 - YC Winter 2027 RFS explicitly asks for air-gapped AI and vertical models
 - AI bubble means buyers want cost-saving compliance, not novelty
 
