@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+sp.db.json
+cert.json
+profile.txt
+profile_full.txt
+analyze_unicorns.py
+extract_profile.py
+.pytest_cache/
