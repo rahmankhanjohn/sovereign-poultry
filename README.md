@@ -1,46 +1,37 @@
-# Sovereign Poultry — Air-gapped Vertical AI MVP
+# sovereign-poultry
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Python 3](https://img.shields.io/badge/python-3.x-blue.svg)](https://www.python.org/)
-[![Offline-first](https://img.shields.io/badge/offline--first-yes-brightgreen.svg)](#why-sovereign)
-[![Air-gapped](https://img.shields.io/badge/air--gapped-no_egress-red.svg)](#why-sovereign)
-[![Made in Bangladesh](https://img.shields.io/badge/made_in-Bangladesh-006a4e.svg)](https://en.wikipedia.org/wiki/Bangladesh)
-[![tests](https://github.com/rahmankhanjohn/sovereign-poultry/actions/workflows/tests.yml/badge.svg)](https://github.com/rahmankhanjohn/sovereign-poultry/actions/workflows/tests.yml)
+Air-gapped AI for poultry disease surveillance
 
-Offline-first poultry disease surveillance for Bangladesh. Data stays local. No internet egress for core triage.
+## Quick Start
 
-Follows the same offline-first principle as `airgap-ai-stack`: core triage runs with no cloud dependency. Bundle verification and attestation are that project's job and are not wired in here yet.
+```bash
+# Clone
+git clone https://github.com/rahmankhanjohn/sovereign-poultry.git
+cd sovereign-poultry
 
-## Run
+# Install dependencies
+pip install -r requirements.txt
 
-```
-python -m sovereign_poultry.cli --db data.json report --market Dhaka --birds 100 --sick 30 --deaths 20 --symptoms respiratory,sudden_death
-python -m sovereign_poultry.cli --db data.json list
-python -m sovereign_poultry.cli --db data.json export --market Dhaka --out cert.json
-python -m sovereign_poultry.cli --db data.json sync --online
+# Run tests
+pytest -v
 ```
 
-Exit codes: 0 success, 1 nothing to export for that market, 2 an observation
-that cannot be scored. `sync` only touches the network when you pass
-`--online`; without it the command reports that it stayed offline.
+## Features
+- Feature 1
+- Feature 2
+- Feature 3
 
-## Test
+## Documentation
+- [Architecture](ARCHITECTURE.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security](SECURITY.md)
+- [Changelog](CHANGELOG.md)
 
-```
-python -m pytest tests -q
-```
+This tool is discussed in [Article 48](https://linkedin.com/in/rahmankhanjohn).
 
-## Why sovereign
-- Field data stays on the machine unless you explicitly run `sync --online`
-- Deterministic, explainable risk score, no black-box model call
-- Bengali and English UI, with the Bengali in Bengali script
-- Export a surveillance summary that names the report ids behind it
+## License
+MIT License - see [LICENSE](LICENSE)
 
-## What this is not
-
-The export is a surveillance summary built from local triage scores. It is not
-a laboratory result, not a regulatory certificate, and not a claim about a
-market's disease status. Nothing here has been validated against field data
-from an outbreak in Bangladesh. The risk score is a hand-written weighted
-formula over mortality, morbidity and a small symptom table, not a trained
-model.
+## Author
+Rahman Khan | Products and Solutions at Pico Public Cloud
+[LinkedIn](https://linkedin.com/in/rahmankhanjohn) | [GitHub](https://github.com/rahmankhanjohn)
