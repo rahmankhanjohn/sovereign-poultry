@@ -1,6 +1,10 @@
 from enum import IntEnum
 
 
+class InvalidObservation(ValueError):
+    """Raised when an observation cannot be scored."""
+
+
 class RiskLevel(IntEnum):
     LOW = 1
     MEDIUM = 2
@@ -24,9 +28,25 @@ SYMPTOM_WEIGHTS = {
 }
 
 
-def risk_score(birds: int, sick: int, deaths: int, symptoms: list[str]) -> int:
+def validate(birds: int, sick: int, deaths: int) -> None:
+    """Reject an observation that cannot be scored.
+
+    Zero birds used to score 0, which read as a clean bill of health and
+    produced a disease-free certificate. Counts that cannot describe a real
+    flock are refused instead.
+    """
     if birds <= 0:
-        return 0
+        raise InvalidObservation("birds must be greater than zero")
+    if sick < 0 or deaths < 0:
+        raise InvalidObservation("sick and deaths cannot be negative")
+    if sick > birds:
+        raise InvalidObservation("sick cannot exceed birds")
+    if deaths > sick:
+        raise InvalidObservation("deaths cannot exceed sick")
+
+
+def risk_score(birds: int, sick: int, deaths: int, symptoms: list[str]) -> int:
+    validate(birds, sick, deaths)
     mortality = (deaths / birds) * 100
     morbidity = (sick / birds) * 100
     symptom_score = sum(SYMPTOM_WEIGHTS.get(s.strip().lower(), 5) for s in symptoms)
