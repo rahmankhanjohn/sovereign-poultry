@@ -16,4 +16,4 @@ def test_export_certificate(tmp_path):
     assert rc == 0
     cert = json.loads((tmp_path / "cert.json").read_text())
     assert cert["market"] == "Dhaka"
-    assert "disease_free" in cert
+    assert "below_alert_threshold" in cert

@@ -32,5 +32,9 @@ class Store:
         self._save(data)
         return rec
 
+    def save(self, data):
+        """Persist a full list of records."""
+        self._save(data)
+
     def list(self):
         return self._load()
