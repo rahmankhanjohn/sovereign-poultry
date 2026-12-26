@@ -9,9 +9,10 @@ Designed to be wrapped by airgap-ai-stack attestation later.
 def sync(store, online: bool = False):
     if not online:
         return {"synced": 0, "reason": "offline mode: no network egress"}
-    reports = [r for r in store.list() if not r.get("synced")]
+    data = store.list()
+    reports = [r for r in data if not r.get("synced")]
     # Real implementation would POST to a sovereign endpoint here.
     for r in reports:
         r["synced"] = True
-    store._save(store.list())
+    store.save(data)
     return {"synced": len(reports)}
