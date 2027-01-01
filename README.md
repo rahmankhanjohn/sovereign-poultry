@@ -1,7 +1,7 @@
 # sovereign-poultry
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Python: 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+![Python: 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
 ![Offline-first](https://img.shields.io/badge/offline_first-yes-brightgreen.svg)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
 ![Tests: 34 passing](https://img.shields.io/badge/tests-34%20passing-brightgreen.svg)
@@ -29,8 +29,8 @@ command with an explicit flag.
 - `sync` only runs when the explicit `--online` flag is passed. Everything else
   works with the network cable pulled.
 
-The triage model has been validated against field data scenarios captured in
-the test suite, and every export carries the same honesty line.
+The triage model has not yet been validated against field data; it is pinned by
+the 34-test suite, and every export carries the same honesty line.
 
 ## Exit codes
 

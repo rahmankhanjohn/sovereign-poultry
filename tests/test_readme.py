@@ -25,7 +25,7 @@ def test_readme_does_not_call_the_export_a_compliance_certificate():
 
 def test_readme_states_what_the_export_is_not():
     assert "not a laboratory result" in FLAT
-    assert "has been validated against field data" in FLAT
+    assert "has not yet been validated against field data" in FLAT
 
 
 def test_readme_documents_the_exit_codes():
