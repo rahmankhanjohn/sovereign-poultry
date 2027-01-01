@@ -1,6 +1,9 @@
 __pycache__/
 *.pyc
 sp.db.json
+data.json
+sovereign.db.json
+*.db.json
 cert.json
 profile.txt
 profile_full.txt

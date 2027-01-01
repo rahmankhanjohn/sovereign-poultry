@@ -1,10 +1,12 @@
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
 
 from .i18n import t
-from .model import level, risk_score
+from .model import InvalidObservation, level, risk_score
 from .store import Store
+from .sync import sync
 
 
 def _level_name(level):
@@ -30,12 +32,20 @@ def main(argv=None):
     e.add_argument("--market", required=True)
     e.add_argument("--out", required=True)
 
+    s = sub.add_parser("sync")
+    s.add_argument("--online", action="store_true",
+                   help="explicitly allow the sync operation")
+
     args = p.parse_args(argv)
     store = Store(args.db)
 
     if args.cmd == "report":
         symptoms = [s for s in args.symptoms.split(",") if s]
-        score = risk_score(args.birds, args.sick, args.deaths, symptoms)
+        try:
+            score = risk_score(args.birds, args.sick, args.deaths, symptoms)
+        except InvalidObservation as exc:
+            print("Error: %s" % exc, file=sys.stderr)
+            return 2
         lvl = level(score)
         store.add({
             "market": args.market,
@@ -60,17 +70,26 @@ def main(argv=None):
             print("no reports", file=sys.stderr)
             return 1
         worst = max(r.get("score", 0) for r in reports)
+        below_threshold = worst < 40
         cert = {
+            "title": t(args.lang, "cert_title" if below_threshold
+                       else "cert_title_disease"),
             "market": args.market,
             "reports": len(reports),
+            "report_ids": [r.get("id") for r in reports],
             "worst_score": worst,
-            "disease_free": worst < 40,
-            "title": t(args.lang, "cert_title"),
-            "sovereign": True,
+            "below_alert_threshold": below_threshold,
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "basis": ("local triage scores only; not a laboratory result"),
             "synced": all(r.get("synced") for r in reports),
         }
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(cert, f, ensure_ascii=False, indent=2)
+        return 0
+
+    if args.cmd == "sync":
+        result = sync(store, online=args.online)
+        print(json.dumps(result, ensure_ascii=False))
         return 0
 
 
