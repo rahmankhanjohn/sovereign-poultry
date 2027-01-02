@@ -4,7 +4,7 @@
 ![Python: 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)
 ![Offline-first](https://img.shields.io/badge/offline_first-yes-brightgreen.svg)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
-![Tests: 34 passing](https://img.shields.io/badge/tests-34%20passing-brightgreen.svg)
+![Tests: 41 passing](https://img.shields.io/badge/tests-41%20passing-brightgreen.svg)
 
 Offline-first, air-gapped disease surveillance for live poultry markets in
 Bangladesh. A field reporter records what they see; a deterministic, explainable
@@ -25,7 +25,13 @@ command with an explicit flag.
   it, the worst score, whether it is below the alert threshold, and its basis:
   local triage scores only; not a laboratory result. The title follows the
   evidence, so a market with disease present does not receive a disease-free
-  title.
+  title. `--records records.json` writes the market's raw records as the batch
+  input for an offline model endpoint, and the summary carries `schema_version`,
+  the count of model verdicts, and which model (name + sha256) produced them.
+- `attach` merges an air-gapped model's verdicts back onto the records: the
+  verdicts file names the model (name + sha256) and lists verdicts by
+  `report_id`; unknown ids are rejected before anything is written, so a
+  partial model run cannot pollute the store.
 - `sync` only runs when the explicit `--online` flag is passed. Everything else
   works with the network cable pulled.
 

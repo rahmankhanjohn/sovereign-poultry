@@ -3,6 +3,10 @@ import os
 import uuid
 from datetime import datetime, timezone
 
+# Record schema version. Records written before this field existed are
+# version 1 implicitly; a missing key must never break a read.
+SCHEMA_VERSION = 1
+
 
 class Store:
     def __init__(self, path):
@@ -24,6 +28,7 @@ class Store:
         data = self._load()
         rec = {
             "id": str(uuid.uuid4()),
+            "schema_version": SCHEMA_VERSION,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "synced": False,
             **report,
